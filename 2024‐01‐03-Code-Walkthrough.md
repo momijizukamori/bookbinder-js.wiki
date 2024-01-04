@@ -28,3 +28,12 @@ A user clicks the **Generate** button
 
 - `createoutputfiles()` is called
   - things start diverging here between classic and wacky
+  - calls `calculate_dimensions` and passes it down as `dim` for future use
+  - passes down `calculatelayout` as well
+
+
+- live notes
+ - gotta **embed** the page into the `PDFDocument` and then **draw** the page on the `PDFPage`
+ - transparent line on a page because you can't add a page w/o content -- the library errors! 
+ - good intro ticket, remove 3rd `BOOKLET_LAYOUTS` param and just reverse the 2nd. see `signatures.js` (double check that)
+
