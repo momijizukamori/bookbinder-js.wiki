@@ -148,3 +148,41 @@ Hacking on `* @property {number} signatureNum - which signature is this page in.
 I just followed where `isSigStart` was created and snuck in `signatureNum: sig_num,` after tacking on `sig_num` to the `while (front_start >= 0 && back_end <= pages.length) {` loop... assuming those are signatures? 😅 
 
 Anyway... I've only just now started touching files- everything up to this point has been mostly "loading into memory" so best to save this page now and do a quick test of the page loading...
+
+## Diving back in... Draw The Mark
+
+So we have everything we need now- which signature it is, the "top" and "bottom" of our line (lifting from prior code...)
+
+```
+position.spineMarkTop;
+position.spineMarkTop;
+```
+
+with code on how to appropriately rotate it...
+
+Let's make this nice tho-- I want real clear indicators. Going back to the documentation, I find:
+```
+page.drawRectangle({
+  x: 25,
+  y: 75,
+  width: 250,
+  height: 75,
+  rotate: degrees(-15),
+  borderWidth: 5,
+  borderColor: grayscale(0.5),
+  color: rgb(0.75, 0.2, 0.2),
+  opacity: 0.5,
+  borderOpacity: 0.75,
+})
+```
+So the width of the rectangle is `drawSpineMarks` when `isSigStart=1`  (👀  _I don't like that, that looks like a bug... why is  `drawSpineMarks` plural and we're only returning one line? This can have problems with over painting...? We are drawing them in post...  Then we should be more explicate/take a boolean or something.... remove the plural..._  🐞 )
+
+The max space I have is distance between `position.spineMarkBottom` and `position.spineMarkTop`. Then... am I stair stepping from the top to the bottom? Am I stepping a fixed height? (if so, what?)  ((😩  just realized that if I want to do % of total... I need to know the total. ?? How do I do that? )) **const it is**
+
+### Drawing a Rectangle
+
+😩  just noticed the `width: 250, height: 75,` in the example for `drawRectangle`. Relative to what?? How is `x,y` related to the width and height??  Thank goodness for ✨ _the Preview!_ ✨ 
+
+Looking at the Preview (too much of a hassle to try and upload/affix image) -- I get the feeling x,y is lower left corner of rectangle. Height/width will need to be rotated occasionally 😩 
+
+fucking math. It's 10:53pm and I'm not high enough for this. Calling it a night. Need to pick back up and just render the rectangles correctly... you know, _the core element of the feature_ 😩  ..... 
