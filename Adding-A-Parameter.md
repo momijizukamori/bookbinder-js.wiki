@@ -2,9 +2,27 @@
 
 General notes on updating/adding new input from the UI to the existing code flow
 
-## Adding an input to the Configuration
+## Adding a new value to to the Configuration
 
-You can define its form/format in `src/models/configuration.js`
+You can define its form/format in `src/models/configuration.js`. 
+```
+export const schema = z.object({
+...
+});
+export const defaultConfig = schema.parse({});
+```
+
+## Parsing the Form
+
+Creating a Config from form data is in `src/utils/formUtils.js`. Big ol' 
+```
+const fromFormToConfiguration = (form) =>
+  schema.parse({
+```
+
+## Pass from Configuration into Book Parameter
+
+At the top of `book.js` there's `update(configuration)` where you set all the `this.blah = configuration.blah`s
 
 ## Tacking on a Listener 
 
@@ -13,3 +31,7 @@ You can define its form/format in `src/models/configuration.js`
 ## Dynamically rendered content based on input
 
 `renderFormFromSettings(configuration)` is in `src/utils/renderUtils.js` 
+
+## Make sure the tests pass
+
+Add your new parameter to the `defaultBook` in `src/book.test.js`
