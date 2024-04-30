@@ -19,6 +19,7 @@ Creating a Config from form data is in `src/utils/formUtils.js`. Big ol'
 const fromFormToConfiguration = (form) =>
   schema.parse({
 ```
+Remember to use `form.has` for booleans and `form.get` for everything else
 
 ## Pass from Configuration into Book Parameter
 
