@@ -1,4 +1,4 @@
-# Letting the User have Input
+**Letting the User have Input**
 
 General notes on updating/adding new input from the UI to the existing code flow
 
@@ -18,6 +18,7 @@ Creating a Config from form data is in `src/utils/formUtils.js`. Big ol'
 ```
 const fromFormToConfiguration = (form) =>
   schema.parse({
+    blah: from.has('blah'),
 ```
 Remember to use `form.has` for booleans and `form.get` for everything else
 
@@ -31,7 +32,10 @@ At the top of `book.js` there's `update(configuration)` where you set all the `t
 
 ## Dynamically rendered content based on input
 
-`renderFormFromSettings(configuration)` is in `src/utils/renderUtils.js` 
+`renderFormFromSettings(configuration)` is in `src/utils/renderUtils.js`
+```
+document.querySelector('select[name="blah"]').value = configuration.blah;
+```
 
 ## Make sure the tests pass
 
